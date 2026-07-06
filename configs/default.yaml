@@ -1,0 +1,111 @@
+seed: 42
+device: auto
+env:
+  id: MiniGrid-Empty-Random-8x8-v0
+  grid_size: 8
+  max_episode_steps: 64
+  symbolic_tile_size: 28
+data:
+  output_dir: artifacts/dataset
+  episodes: 800
+  expert_episode_fraction: 0.65
+  random_action_noise: 0.35
+model:
+  action_dim: 3
+  embed_dim: 64
+  deter_dim: 96
+  stoch_dim: 12
+  hidden_dim: 128
+  min_std: 0.1
+train:
+  seq_len: 12
+  batch_size: 64
+  steps: 1000
+  learning_rate: 0.0005
+  grad_clip: 100.0
+  kl_weight: 0.05
+  free_nats: 0.2
+  posterior_weight: 1.0
+  prior_weight: 2.0
+  reward_weight: 2.0
+  reward_positive_weight: 40.0
+  log_every: 100
+  save_every: 500
+  checkpoint: artifacts/checkpoints/rssm.pt
+planner:
+  horizon: 4
+  candidates: 128
+  gamma: 0.99
+  action_probs:
+  - 0.2
+  - 0.2
+  - 0.6
+  reward_weight: 1.0
+  vlm_weight: 0.05
+  goal_condition_weight: 2.0
+vlm:
+  model_name: openai/clip-vit-base-patch32
+  batch_size: 64
+  positive_prompts:
+  - a red triangle is on the green goal square
+  - the red game agent has reached the green square
+  - a red arrow overlaps a green target tile
+  negative_prompts:
+  - the red triangle is far from the green goal square
+  - the green goal square is empty
+  - the red game agent has not reached the target
+eval:
+  episodes: 50
+  seeds:
+  - 1000
+  - 1001
+  - 1002
+  - 1003
+  - 1004
+  - 1005
+  - 1006
+  - 1007
+  - 1008
+  - 1009
+  - 1010
+  - 1011
+  - 1012
+  - 1013
+  - 1014
+  - 1015
+  - 1016
+  - 1017
+  - 1018
+  - 1019
+  - 1020
+  - 1021
+  - 1022
+  - 1023
+  - 1024
+  - 1025
+  - 1026
+  - 1027
+  - 1028
+  - 1029
+  - 1030
+  - 1031
+  - 1032
+  - 1033
+  - 1034
+  - 1035
+  - 1036
+  - 1037
+  - 1038
+  - 1039
+  - 1040
+  - 1041
+  - 1042
+  - 1043
+  - 1044
+  - 1045
+  - 1046
+  - 1047
+  - 1048
+  - 1049
+  output_dir: artifacts/eval
+  save_gifs: true

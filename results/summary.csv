@@ -1,0 +1,4 @@
+mode,episodes,success_rate,mean_return,mean_length
+random,50,0.10,0.074969,59.38
+wm,50,0.96,0.843844,10.82
+wm_vlm,50,0.86,0.763812,15.80
